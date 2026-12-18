@@ -22,15 +22,15 @@ Also part of [Focus Board](https://github.com/barrynauta/focus-board): with `"po
 Needs macOS 14 or later and the Swift toolchain (Xcode or the Command Line Tools).
 
 ```sh
-git clone https://github.com/barrynauta/mac-apps.git
-cd mac-apps/posture-pal
+git clone https://github.com/barrynauta/posture-pal.git
+cd posture-pal
 ./make_app.sh
 open ~/Applications/PosturePal.app
 ```
 
 The build script signs the app with a local code-signing certificate when you have one (`SIGN_IDENTITY`, see Focus Board's [Build](https://github.com/barrynauta/focus-board#build) section for how to make one), and ad hoc otherwise. Either way it runs on the Mac that built it.
 
-It builds with `../shared/Pal`, the package with the bear, the character sheets, which Focus Board also has a copy of. Keep the two folders side by side.
+It builds with `Pal/`, the package with the bear and the character sheets. [Focus Board](https://github.com/barrynauta/focus-board) has its own copy of the same package.
 
 ## Characters
 
@@ -49,7 +49,7 @@ open -a PosturePal --args --show random                                        #
 
 Any picture of 16 drawings in a 4 x 4 grid works, with no rebuild:
 
-1. Make a PNG of one figure in 16 poses, 4 rows of 4, on a plain white background, all at the same size. Read left to right, top to bottom, it is one visit, so let it start and end in the same pose. The two panda sheets in [`shared/Pal/Resources/Sheets`](../shared/Pal/Resources/Sheets) are examples. In the martial-arts one, cell 11 is a mirrored copy of cell 7 (the original drawing had no jacket). In the bamboo one, cells 12 to 16 are copies of cell 1, so the visit ends calmly on its first picture. Both originals are in the git history.
+1. Make a PNG of one figure in 16 poses, 4 rows of 4, on a plain white background, all at the same size. Read left to right, top to bottom, it is one visit, so let it start and end in the same pose. The two panda sheets in [`Pal/Resources/Sheets`](Pal/Resources/Sheets) are examples. In the martial-arts one, cell 11 is a mirrored copy of cell 7 (the original drawing had no jacket). In the bamboo one, cells 12 to 16 are copies of cell 1, so the visit ends calmly on its first picture. Both originals are in the git history.
 2. Choose *Add your own character...* in the menu. It opens `~/Library/Application Support/Pal/Characters`. Put the PNG there.
 3. Within a few seconds it is in the *Character* menu, named after the file (`owl-yoga.png` becomes "Owl yoga"), and *Random* includes it.
 
@@ -86,7 +86,7 @@ The frames are computed from seven drawings of the upper body. The first one sta
 
 ![Nine of the 40 frames, from upright to the deepest bow](docs/puppet-frames.png)
 
-To put in your own figure (a different animal, a person, another outfit): get four to eight drawings of it bowing, side view, then cut, prepare and compute the frames with the three small tools in `art/puppet/`. The app reads everything about the figure from `../shared/Pal/Resources/Bear`, so no code changes are needed. [art/puppet/README.md](art/puppet/README.md) has the steps, the prompt that made the grizzly, and how to change the app icon.
+To put in your own figure (a different animal, a person, another outfit): get four to eight drawings of it bowing, side view, then cut, prepare and compute the frames with the three small tools in `art/puppet/`. The app reads everything about the figure from `Pal/Resources/Bear`, so no code changes are needed. [art/puppet/README.md](art/puppet/README.md) has the steps, the prompt that made the grizzly, and how to change the app icon.
 
 ## Licence
 
