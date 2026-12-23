@@ -1,5 +1,7 @@
 # Posture Pal
 
+[![License](https://img.shields.io/github/license/barrynauta/posture-pal)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-5.10-F05138?logo=swift&logoColor=white)
+
 <img src="docs/app-icon.png" width="128" align="right" alt="Posture Pal app icon">
 
 A tiny macOS menu-bar app. Every 20 minutes of real work at your Mac, a grizzly in a white gi and black belt steps in at the bottom right of the screen, bows, stands up tall and reminds you to do the same. Then it leaves by itself. No sound, no notifications, no clicks needed. Prefer a panda, or your own character? Pick it in the menu.
