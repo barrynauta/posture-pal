@@ -18,6 +18,42 @@ jobs:
       - name: Build Posture Pal
         run: swift build -c release --package-path .
 
+  mobile:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Make the Xcode project
+        run: |
+          brew install --quiet xcodegen
+          cd mobile && xcodegen generate
+      - name: Build and test the iPhone app with its watch app
+        run: |
+          cd mobile
+          phone=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')][-1])")
+          echo "phone=$phone" >> "$GITHUB_ENV"
+          xcodebuild test -quiet -project PosturePalMobile.xcodeproj -scheme PosturePal \
+            -destination "id=$phone" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Pictures of both apps
+        run: |
+          cd mobile && mkdir -p shots
+          xcrun simctl boot "$phone" || true
+          xcrun simctl bootstatus "$phone"
+          xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/PosturePal.app
+          xcrun simctl launch "$phone" io.github.barrynauta.posturepal.phone
+          sleep 8 && xcrun simctl io "$phone" screenshot shots/iphone.png
+          watch=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'watchOS' in r for x in d[r]][-1])")
+          xcrun simctl boot "$watch" && xcrun simctl bootstatus "$watch"
+          xcrun simctl install "$watch" build/Build/Products/Debug-watchsimulator/PosturePalWatch.app
+          xcrun simctl launch "$watch" io.github.barrynauta.posturepal.phone.watchkitapp
+          for i in 1 2 3 4; do sleep 2; xcrun simctl io "$watch" screenshot "shots/watch-$i.png"; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures
+          path: mobile/shots
+          if-no-files-found: ignore
+
   secrets:
     runs-on: ubuntu-latest
     steps:
