@@ -4,7 +4,7 @@
 
 <img src="docs/app-icon.png" width="128" align="right" alt="Posture Pal app icon">
 
-A tiny macOS menu-bar app. Every 20 minutes of real work at your Mac, a grizzly in a white gi and black belt steps in at the bottom right of the screen, bows, stands up tall and reminds you to do the same. Then it leaves by itself. No sound, no notifications, no clicks needed. Prefer a panda, or your own character? Pick it in the menu.
+A tiny macOS menu-bar app. Every 20 minutes of real work at your Mac, a grizzly in a white gi and black belt steps in at the bottom right of the screen, bows, stands up tall and reminds you to do the same. Then it leaves by itself. No sound, no notifications, no clicks needed. Prefer a panda, an owl, or your own character? Pick it in the menu.
 
 <img src="docs/bow.gif" width="160" alt="The Pal bowing and standing tall">
 
@@ -17,7 +17,7 @@ Also part of [Focus Board](https://github.com/barrynauta/focus-board): with `"po
 - Counts only **active** time: lock the screen, let the Mac sleep or step away for two minutes, and the count starts again.
 - Waits while you are **in a call**: if any app uses the camera or a microphone, the Pal holds back until the call ends.
 - Stays out of your way: it never takes keyboard focus, and a click sends it away early.
-- Menu-bar menu: next nudge countdown, *Show Pal now*, *Snooze 1 hour*, *Snooze until tomorrow*, *Character* (Bear, two pandas, your own, or Random), interval (10 to 60 minutes), *Open at login*.
+- Menu-bar menu: next nudge countdown, *Show Pal now*, *Snooze 1 hour*, *Snooze until tomorrow*, *Character* (Bear, Owl, two pandas, your own, or Random), interval (10 to 60 minutes), *Open at login*.
 
 ## Install
 
@@ -40,10 +40,12 @@ It builds with `Pal/`, the package with the bear and the character sheets. [Focu
 
 ![The martial-arts panda salutes, kicks and jumps](docs/panda-martial-arts.png)
 
-Besides the bear there are two pandas: one sits and eats bamboo in small steps, so it moves smoothly; the other does a martial-arts form that starts and ends with a salute. Choose who comes in the menu-bar menu, under *Character*, or pick *Random* for a different one each time. The choice counts from the next visit and stays after a restart. Without the menu:
+![The owl looks up, slumps, and stands up tall](docs/owl.png)
+
+Besides the bear there are an owl and two pandas. The owl blinks, slumps, then stands up tall with its wings on its hips. One panda sits and eats bamboo in small steps, so it moves smoothly; the other does a martial-arts form that starts and ends with a salute. Choose who comes in the menu-bar menu, under *Character*, or pick *Random* for a different one each time. The choice counts from the next visit and stays after a restart. Without the menu:
 
 ```sh
-defaults write io.github.barrynauta.posturepal character panda-martial-arts   # or bear, panda-bamboo, random
+defaults write io.github.barrynauta.posturepal character panda-martial-arts   # or bear, owl, panda-bamboo, random
 open -a PosturePal --args --show random                                        # one visit now, then quit
 ```
 
@@ -51,15 +53,15 @@ open -a PosturePal --args --show random                                        #
 
 Any picture of 16 drawings in a 4 x 4 grid works, with no rebuild:
 
-1. Make a PNG of one figure in 16 poses, 4 rows of 4, on a plain white background, all at the same size. Read left to right, top to bottom, it is one visit, so let it start and end in the same pose. The two panda sheets in [`Pal/Resources/Sheets`](Pal/Resources/Sheets) are examples. In the martial-arts one, cell 11 is a mirrored copy of cell 7 (the original drawing had no jacket). In the bamboo one, cells 12 to 16 are copies of cell 1, so the visit ends calmly on its first picture. Both originals are in the git history.
+1. Make a PNG of one figure in 16 poses, 4 rows of 4, on a plain white background, all at the same size. Read left to right, top to bottom, it is one visit, so let it start and end in the same pose. The sheets in [`Pal/Resources/Sheets`](Pal/Resources/Sheets) are examples. In the martial-arts one, cell 11 is a mirrored copy of cell 7 (the original drawing had no jacket). In the bamboo one, cells 12 to 16 are copies of cell 1, so the visit ends calmly on its first picture. Both originals are in the git history.
 2. Choose *Add your own character...* in the menu. It opens `~/Library/Application Support/Pal/Characters`. Put the PNG there.
-3. Within a few seconds it is in the *Character* menu, named after the file (`owl-yoga.png` becomes "Owl yoga"), and *Random* includes it.
+3. Within a few seconds it is in the *Character* menu, named after the file (`fox-yoga.png` becomes "Fox yoga"), and *Random* includes it.
 
 The app cuts a sheet once: it clears the white around each drawing (the white inside the outline, such as a face, stays) and puts each row on one floor line, so a jump stays a jump. Both apps do this at launch for every sheet, in under a second each. The frames are kept in `~/Library/Caches/Pal`, so visits, also after a restart, are instant. Change the PNG and it is cut again.
 
 How a sheet plays depends on how far apart its drawings are, which the app measures itself:
 
-- **Close drawings** (the bamboo panda): the app adds three in-between frames for each pair, morphed with optical flow as the bear's frames are, so the face, the paws and the bamboo move instead of fading. It makes them in the background after the cut, in a few seconds, and keeps them in the same cache; until they are ready the plain frames play.
+- **Close drawings** (the owl, the bamboo panda): the app adds three in-between frames for each pair, morphed with optical flow as the bear's frames are, so the face, the paws and the bamboo move instead of fading. It makes them in the background after the cut, in a few seconds, and keeps them in the same cache; until they are ready the plain frames play.
 - **Drawings far apart** (the martial-arts panda): a fade between two very different poses shows two pictures on top of each other, so these play pose to pose. Each pose holds, then the figure dips a little and pops up in the next one, as in a cartoon.
 
 So for a smooth character, draw one slow movement in small steps, where each drawing differs only a little from the one before: the body stays in place and only the arms, the head and what it holds move. A sheet of 16 different actions will always look jumpy. This prompt, with an existing sheet attached as style reference, made the bamboo panda:
