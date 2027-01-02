@@ -1,0 +1,72 @@
+# Posture Pal for iPhone and Apple Watch. `xcodegen generate` writes PosturePalMobile.xcodeproj (not in git).
+name: PosturePalMobile
+options:
+  bundleIdPrefix: io.github.barrynauta
+  deploymentTarget: { iOS: "17.0", watchOS: "10.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  PosturePal:
+    type: application
+    platform: iOS
+    sources:
+      - Phone
+      - path: Shared
+        excludes: [Frames]
+      - { path: Shared/Frames, type: folder, buildPhase: resources }
+    dependencies:
+      - target: PosturePalWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.barrynauta.posturepal.phone
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Phone/Info.plist
+      properties:
+        CFBundleDisplayName: Posture Pal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [io.github.barrynauta.posturepal.refill]
+  PosturePalWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Watch
+      - path: Shared
+        excludes: [Frames]
+      - { path: Shared/Frames, type: folder, buildPhase: resources }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.barrynauta.posturepal.phone.watchkitapp
+        SKIP_INSTALL: YES
+    info:
+      path: Watch/Info.plist
+      properties:
+        CFBundleDisplayName: Posture Pal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: io.github.barrynauta.posturepal.phone
+  PosturePalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: PosturePal
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PosturePal:
+    build: { targets: { PosturePal: all, PosturePalTests: [test] } }
+    test: { targets: [PosturePalTests] }
+  PosturePalWatch:
+    build: { targets: { PosturePalWatch: all } }

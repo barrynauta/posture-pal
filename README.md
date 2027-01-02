@@ -72,6 +72,10 @@ Check the last few drawings: image generators drift a little between frames that
 
 Focus Board has the same characters and folder.
 
+## iPhone and Apple Watch
+
+A first version is in [`mobile/`](mobile): the same characters, as notifications at set times on your iPhone and watch.
+
 ## Privacy
 
 Posture Pal reads three things, all locally: how long since the last keyboard or mouse event, whether the screen is locked, and whether a camera or microphone is *running* (the device's "in use" flag). It never opens the camera or microphone, needs no permissions, and sends nothing anywhere.
